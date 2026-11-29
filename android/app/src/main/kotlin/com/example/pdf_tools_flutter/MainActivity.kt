@@ -1,4 +1,4 @@
-package com.example.pdf_tools_flutter
+package com.freelince.pdfscannereditor
 
 import io.flutter.embedding.android.FlutterActivity
 

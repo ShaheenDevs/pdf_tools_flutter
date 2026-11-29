@@ -365,7 +365,7 @@ Run code generation only after the generated Stacked and Drift dependencies/conf
 - Reviewed the Android manifest: camera is the only declared runtime permission; document import/export uses the platform file picker and app-private storage, so no broad external-storage permission is added.
 - Added `docs/android-release-readiness.md` with the publisher-owned application ID, production signing, app artwork, privacy/store metadata, permission/lifecycle/large-file/offline QA, accessibility, performance, and signed AAB gates.
 - Updated GitHub Actions path filters so changes under `android/**` trigger Android validation.
-- Production application ID remains `com.example.pdf_tools_flutter` until the publisher supplies a verified unique identifier; debug signing is not a production release configuration.
+- Production application ID remains `com.freelince.pdfscannereditor` until the publisher supplies a verified unique identifier; debug signing is not a production release configuration.
 
 
 

@@ -14,7 +14,7 @@
 
 ## Release blockers
 
-- [ ] Replace the template application ID and namespace `com.example.pdf_tools_flutter` with a verified, publisher-controlled, globally unique Android application ID. This requires the publisher's package-name decision; do not guess it.
+- [ ] Replace the template application ID and namespace `com.freelince.pdfscannereditor` with a verified, publisher-controlled, globally unique Android application ID. This requires the publisher's package-name decision; do not guess it.
 - [ ] Configure a production upload/release signing key through protected CI secrets or the release operator's secure local environment. Never commit keystore files or passwords.
 - [ ] Create production app icons, adaptive icons, and launch/splash assets with approved brand artwork.
 - [ ] Confirm final app name, support email/site, privacy policy URL, and store listing text.
