@@ -570,4 +570,4 @@ Run code generation only after the generated Stacked and Drift dependencies/conf
 - The Impeller Vulkan line is informational, not a scanner error. The exact release-only cause is not yet confirmed; inspect the new exception log from a release run before making further scanner or Gradle changes.
 - Commits: manifest `fb87e449`, scan diagnostics `f9602f8c`, cleanup guard `7dd9d289`. GitHub Actions validation is triggered by these changes; no local CLI commands or tests were run.
 
-- Follow-up correction: commit `f5203c07` restores the required `CAMERA` declaration after verifying the published 3.1.0 setup guide; commit `
+- Follow-up correction: commit `0f4a408b` restores the required `CAMERA` declaration after verifying the published 3.1.0 setup guide. The earlier removal in `fb87e449` was superseded and should not be used.
