@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -9,6 +10,7 @@ import 'package:pdf_tools_flutter/services/document_scanner_service.dart';
 import 'package:pdf_tools_flutter/services/file_storage_service.dart';
 import 'package:pdf_tools_flutter/services/image_thumbnail_service.dart';
 import 'package:pdf_tools_flutter/services/pdf_metadata_service.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:stacked/stacked.dart';
 
 class HomeViewModel extends BaseViewModel {
@@ -83,6 +85,10 @@ class HomeViewModel extends BaseViewModel {
     notifyListeners();
     ScannedDocumentResult? scan;
     try {
+      final status = await Permission.camera.request();
+      if (status.isPermanentlyDenied) {
+        await openAppSettings();
+      }
       scan = await _scannerService.scanDocuments();
       if (scan == null) return;
       final String? pdfPath = scan.pdfPath;
@@ -108,12 +114,13 @@ class HomeViewModel extends BaseViewModel {
           pageCount: pageBytes.length,
           thumbnailBytes: thumbnail,
         );
-      } catch (_) {
-        // The original PDF and page images remain saved if thumbnailing fails.
+      } catch (e) {
+        log('Error scanning document: $e');
       }
       await loadDocuments();
     } catch (error) {
-      errorMessage = 'Scan could not be saved. Please try again.';
+      errorMessage = 'Scan could not be saved. Please try again. $error';
+      log('Error scanning document: $error');
       notifyListeners();
     } finally {
       if (scan != null) {

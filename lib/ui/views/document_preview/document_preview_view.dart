@@ -136,6 +136,7 @@ class _DocumentPreviewViewState extends State<DocumentPreviewView> {
       body: widget.isPdf
           ? PdfView(
               controller: _pdfController!,
+              scrollDirection: Axis.vertical,
               builders: PdfViewBuilders<DefaultBuilderOptions>(
                 options: const DefaultBuilderOptions(),
                 documentLoaderBuilder: (_) =>

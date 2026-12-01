@@ -15,7 +15,7 @@ plugins {
 
 android {
     namespace = "com.freelince.pdfscannereditor"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
