@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:cunning_document_scanner/cunning_document_scanner.dart';
 
 class ScannedDocumentResult {
@@ -37,7 +39,9 @@ class DocumentScannerService {
       try {
         final file = File(path);
         if (await file.exists()) await file.delete();
-      } on FileSystemException {
+      } catch (error, stackTrace) {
+        debugPrint('Scanner temporary-file cleanup failed: $error');
+        debugPrintStack(stackTrace: stackTrace);
         // Temporary cache cleanup must not invalidate an already saved scan.
       }
     }

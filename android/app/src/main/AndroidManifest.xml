@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Camera is optional; PDF import still works without it -->
-    <uses-feature
+  <uses-feature
         android:name="android.hardware.camera"
         android:required="false" />
     <application

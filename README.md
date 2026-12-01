@@ -552,3 +552,22 @@ Run code generation only after the generated Stacked and Drift dependencies/conf
 - Selected ink color and width are saved with each new annotation and used when rendering saved markups. Highlight keeps its dedicated translucent yellow treatment.
 - Existing local annotation persistence, page navigation, clear-page confirmation, and annotated-copy export are retained.
 - Commit: `1d6daca7`; stroke-width follow-up: `0b5d3a22`. GitHub Actions validation is running; no local CLI commands or tests were run.
+
+
+### 2026-12-01 — Android release permission review
+- Kept the Android manifest permission set minimal: `CAMERA` is the only app-declared runtime permission because in-app document scanning uses the camera.
+- Declared the camera hardware feature as optional so devices without a camera can still install the app and use PDF/image import and editing.
+- Did not add broad storage/media permissions: user-selected files are accessed through the system file picker and app-managed files stay in private app storage.
+- Did not add `INTERNET`, location, contacts, microphone, or notification permissions because current offline core functionality does not require them. Add permissions only alongside a future feature that genuinely needs them, then update privacy disclosures and runtime consent.
+- Updated `android/app/src/main/AndroidManifest.xml`. Camera access still requires a runtime permission request and clear denial handling in the scanner flow.
+- Commit: `981700b8`. GitHub Actions validation is triggered by this Android manifest change; outcome pending.
+
+
+### 2026-12-01 — Android permission review and scanner release diagnostics
+- Reviewed the Android manifest against the installed `cunning_document_scanner: ^3.1.0` package documentation. Its Android setup explicitly requires the host manifest to declare `android.permission.CAMERA`; the plugin handles its runtime permission flow. Broad read/write storage permissions are not needed because File Picker uses the system document picker and the scanner writes to app-private external storage.
+- Restored the required `CAMERA` declaration after checking the exact 3.1.0 package documentation. Camera hardware remains optional so devices without a camera can still install and use PDF import/tools.
+- Added scanner exception and stack-trace logging to the scan failure path, while preserving the user-friendly message. Scanner temporary-file cleanup is now fully best-effort and cannot replace the primary scan result with a cleanup exception.
+- The Impeller Vulkan line is informational, not a scanner error. The exact release-only cause is not yet confirmed; inspect the new exception log from a release run before making further scanner or Gradle changes.
+- Commits: manifest `fb87e449`, scan diagnostics `f9602f8c`, cleanup guard `7dd9d289`. GitHub Actions validation is triggered by these changes; no local CLI commands or tests were run.
+
+- Follow-up correction: commit `0f4a408b` restores the required `CAMERA` declaration after verifying the published 3.1.0 setup guide. The earlier removal in `fb87e449` was superseded and should not be used.
