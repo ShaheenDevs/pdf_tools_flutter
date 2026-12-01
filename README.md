@@ -561,3 +561,11 @@ Run code generation only after the generated Stacked and Drift dependencies/conf
 - Did not add `INTERNET`, location, contacts, microphone, or notification permissions because current offline core functionality does not require them. Add permissions only alongside a future feature that genuinely needs them, then update privacy disclosures and runtime consent.
 - Updated `android/app/src/main/AndroidManifest.xml`. Camera access still requires a runtime permission request and clear denial handling in the scanner flow.
 - Commit: `981700b8`. GitHub Actions validation is triggered by this Android manifest change; outcome pending.
+
+
+### 2026-12-01 — Android permission review and scanner release diagnostics
+- Reviewed the Android manifest against the installed `cunning_document_scanner: ^3.1.0` integration. Android's ML Kit document-scanner flow does not require the host app to request `CAMERA`, read-storage, or write-storage permissions; the scanner handles camera access through its native/Google Play services flow, while File Picker uses the system document picker.
+- Removed the unnecessary host `CAMERA` permission. Kept camera hardware optional so devices without a camera can still install and use PDF import/tools.
+- Added scanner exception and stack-trace logging to the scan failure path, while preserving the user-friendly message. Scanner temporary-file cleanup is now fully best-effort and cannot replace the primary scan result with a cleanup exception.
+- The Impeller Vulkan line is informational, not a scanner error. The exact release-only cause is not yet confirmed; inspect the new exception log from a release run before making further scanner or Gradle changes.
+- Commits: manifest `fb87e449`, scan diagnostics `f9602f8c`, cleanup guard `7dd9d289`. GitHub Actions validation is triggered by these changes; no local CLI commands or tests were run.
