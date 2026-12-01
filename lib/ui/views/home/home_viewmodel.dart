@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
+
 import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as p;
 import 'package:pdf_tools_flutter/app/app.locator.dart';
@@ -112,7 +114,9 @@ class HomeViewModel extends BaseViewModel {
         // The original PDF and page images remain saved if thumbnailing fails.
       }
       await loadDocuments();
-    } catch (error) {
+    } catch (error, stackTrace) {
+      debugPrint('Document scan/import failed: $error');
+      debugPrintStack(stackTrace: stackTrace);
       errorMessage = 'Scan could not be saved. Please try again.';
       notifyListeners();
     } finally {
