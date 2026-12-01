@@ -1,5 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Needed only for the in-app document scanner. Request this at runtime before scanning. -->
     <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Camera scanning is an app feature, but users without a camera can still import PDFs/images. -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
     <application
         android:label="PDF Scanner &amp; Editor – Tools"
         android:name="${applicationName}"
