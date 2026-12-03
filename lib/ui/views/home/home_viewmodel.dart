@@ -1,7 +1,6 @@
 import 'dart:developer';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as p;
@@ -88,8 +87,13 @@ class HomeViewModel extends BaseViewModel {
     ScannedDocumentResult? scan;
     try {
       final status = await Permission.camera.request();
-      if (status.isPermanentlyDenied) {
-        await openAppSettings();
+      if (!status.isGranted) {
+        if (status.isPermanentlyDenied) {
+          await openAppSettings();
+        }
+        errorMessage = 'Camera permission is required to scan documents.';
+        notifyListeners();
+        return;
       }
       scan = await _scannerService.scanDocuments();
       if (scan == null) return;

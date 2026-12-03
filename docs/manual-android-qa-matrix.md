@@ -21,8 +21,8 @@ This checklist is the repeatable physical-device test record for release candida
 |---|---|---|---|
 | A-01 | Fresh install and first launch | App opens to the document workspace without account/network setup | User confirms app launch on device |
 | A-02 | Grant camera permission and scan | Native scanner opens and returns to the app | User confirms scanner workflow tested |
-| A-03 | Deny camera permission once | App explains scanning needs camera access; import/library remain usable | Not separately recorded |
-| A-04 | Permanently deny camera permission | App offers a route to Android Settings; no crash or permission loop | Not separately recorded |
+| A-03 | Deny camera permission once | Scanner handles the denial; import/library remain usable | Not separately recorded |
+| A-04 | Permanently deny camera permission | Scan fails safely; restoring permission in Android Settings allows scanning again | Not separately recorded |
 | A-05 | Relaunch after force-stop/reboot | Local library and saved documents remain available | Not separately recorded |
 | A-06 | Airplane mode | Core local library, preview, editing, PDF tools and export remain usable | Not separately recorded |
 

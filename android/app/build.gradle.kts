@@ -45,11 +45,13 @@ android {
         storePassword = keystoreProperties["storePassword"] as String
         }
     }
-        buildTypes {
-            release {
-                signingConfig = signingConfigs.getByName("release")
-                }
-            }
+buildTypes {
+    release {
+        isMinifyEnabled = false
+        isShrinkResources = false
+        signingConfig = signingConfigs.getByName("release")
+    }
+}
 }
 
 kotlin {
